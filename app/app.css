@@ -20,6 +20,4 @@ body {
 }
 */
 
-.task-done {
-  text-decoration: line-through;
-}
+@import "./styles/todo/todo.scss";

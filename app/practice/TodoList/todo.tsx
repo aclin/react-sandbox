@@ -51,8 +51,12 @@ export function Todo() {
     if (tasks.length) {
       return tasks.map(task => {
         const taskId = `task_${task.id}`;
+        const classNames = [
+          "task__label",
+          task.completed && 'task__label--completed'
+        ].filter(Boolean).join(' ');
         return (
-          <div key={task.id}>
+          <div key={task.id} className="task">
             <input
               type="checkbox"
               id={taskId}
@@ -61,7 +65,8 @@ export function Todo() {
               onChange={e => toggleCompletion(e, task)}
               checked={task.completed}
             />
-            <label htmlFor={taskId} className={task.completed ? "task-done" : ""}>{task.description}</label>
+            <label htmlFor={taskId} className={classNames}>{task.description}</label>
+            <input type="button" value="Delete" className="task__delete-btn" />
           </div>
         );
       });
